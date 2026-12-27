@@ -7,7 +7,7 @@ with sync_playwright() as p:
     pg=c.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:m.type=='error' and errs.append(m.text)); J=pg.evaluate; W=pg.wait_for_timeout
     raw=open(HERE+'saves/part4.json').read()
     pg.goto(U); W(200); J("r=>{localStorage.setItem('tattletide_save_v1',r);Game.SaveManager.save=()=>{}}",raw); pg.reload(); W(500)
-    R('part4 save loads',J("Game.state.coins==321&&Game.state.gems==77&&Game.state.version==7&&Game.state.daily.claimed==3&&Game.state.generators.kettle.used==5&&Game.state.generators.kettle.level==1&&Game.state.generators.loom.level==1&&Game.state.tasks.list.length==4"))
+    R('part4 save loads',J("Game.state.coins==321&&Game.state.gems==77&&Game.state.version==8&&Game.state.daily.claimed==3&&Game.state.generators.kettle.used==5&&Game.state.generators.kettle.level==1&&Game.state.generators.loom.level==1&&Game.state.tasks.list.length==4"))
     quiet="Game.CONFIG.partServe=0;Game.CONFIG.partDrop=0;Game.CONFIG.bonusChance=0;"
     J(quiet)
     xy=lambda i:(lambda r:(r['x']+r['width']/2,r['y']+r['height']/2))(pg.locator('.tile').nth(i).bounding_box())

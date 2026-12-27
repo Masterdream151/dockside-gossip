@@ -1,6 +1,6 @@
 {
   "name": "dockside-gossip",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
   "description": "A merge-2 mobile puzzle game in one HTML file.",
   "scripts": {

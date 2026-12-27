@@ -7,7 +7,7 @@ with sync_playwright() as p:
     pg=c.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:m.type=='error' and errs.append(m.text)); J=pg.evaluate; W=pg.wait_for_timeout
     raw=open(HERE+'saves/part3.json').read()
     pg.goto(U); W(200); J("r=>{localStorage.setItem('tattletide_save_v1',r);Game.SaveManager.save=()=>{}}",raw); pg.reload(); W(400)
-    R('part3 save loads',J("Game.state.coins==432&&Game.state.version==7&&Game.state.story.zones.sign=='tile'&&Game.state.daily.claimed==0&&Game.state.events.lantern.end>Date.now()"))
+    R('part3 save loads',J("Game.state.coins==432&&Game.state.version==8&&Game.state.story.zones.sign=='tile'&&Game.state.daily.claimed==0&&Game.state.events.lantern.end>Date.now()"))
     R('badges show',pg.locator('#btnDaily.hot').count()==1 and pg.locator('#btnStore.hot').count()==1 and pg.locator('#btnEvents.hot').count()==1)
     close=lambda:(pg.click('#dlgLoot .btn'),W(150))
     pg.click('#btnDaily'); W(300); pg.screenshot(path='shots/d1.png'); R('30 tiles',pg.locator('.dayt').count()==30 and pg.locator('.dayt.now').count()==1)
@@ -22,6 +22,7 @@ with sync_playwright() as p:
     pg.click('[data-id=e50]'); R('no gems no buy',J('Game.state.energy')==e+25); pg.click('[data-act=testGems]'); R('+50 gems',J('Game.state.gems')==50)
     pg.click('[data-id=e50]'); W(80); close(); pg.click('[data-id=e100]'); W(80); close(); R('energy packs',J('Game.state.energy')==e+175 and J('Game.state.gems')==22); n=J("Game.state.board.filter(c=>c.state=='occupied').length"); pg.click('[data-id=crate]'); W(400); pg.screenshot(path='shots/d6.png'); close(); R('crate 3 food T3-5',J("Game.state.board.filter(c=>c.state=='occupied').length")==n+3 and J('Game.state.gems')==7); pg.click('#dlgShop [data-close]')
     # events through real play
+    J("Game.state.mini.on=['lantern','catch']")
     J("Game.state.board[30]={state:'occupied',item:Game.mkItem('tea',3)};Game.state.board[31]={state:'occupied',item:Game.mkItem('tea',3)};Game.state.events.lantern={end:Game.clock()+864e5,count:0,opened:[]};Game.Render.all()")
     def xy(i): r=pg.locator('.tile').nth(i).bounding_box(); return r['x']+r['width']/2,r['y']+r['height']/2
     pg.mouse.move(*xy(30)); pg.mouse.down(); pg.mouse.move(*xy(31),steps=6); pg.mouse.up(); W(300); R('T4 merge turns reel',J('Game.state.events.catch.points')==1)

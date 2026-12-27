@@ -83,4 +83,53 @@ def _():
     for k in range(n):
         u=(k-(n-1)/2)/((n-1)/2); x=.5*u; z=.36-.62*(1-u*u); y=-.36-.02*(1-u*u)+.2*u**4+(.05 if z>.1 else 0); ball((x,y,z),.125-.03*abs(u),W)
     ball((0,-.4,-.5),(.15,.09,.17),mat('#1fb3c6',.06,coat=1,col2='#8ff0ff',grad=(-1,1))); lathe([(.15,-.03),(.19,0),(.15,.03)],G,loc=(0,-.4,-.5),rot=(90,0,0),sc=(1,1.12,1)); ball((0,-.42,-.36),.05,G)
+# ---- Bram's Night Signals: seven lamps, each with its own color and its own mark
+def star(n,a,b): return [((a if k%2==0 else b)*math.sin(k*math.pi/n),(a if k%2==0 else b)*math.cos(k*math.pi/n)) for k in range(2*n)]
+def ring(r,n=24): return [(r*math.cos(k*2*math.pi/n),r*math.sin(k*2*math.pi/n)) for k in range(n)]
+MARK={'fish':[(-.42,.0),(-.2,.2),(.08,.24),(.26,.06),(.46,.24),(.46,-.24),(.26,-.06),(.08,-.24),(-.2,-.2)],
+ 'star':star(5,.42,.19),'moon':[(.36*math.cos(math.radians(d)),.36*math.sin(math.radians(d))) for d in range(-125,126,14)]+[(-.1+.27*math.cos(math.radians(d)),.27*math.sin(math.radians(d))) for d in range(100,-101,-16)],
+ 'heart':[(0,-.4),(.36,-.04),(.4,.18),(.24,.34),(.07,.28),(0,.14),(-.07,.28),(-.24,.34),(-.4,.18),(-.36,-.04)],
+ 'drop':[(0,.46),(.17,.14),(.29,-.1),(.22,-.32),(0,-.4),(-.22,-.32),(-.29,-.1),(-.17,.14)],'cross':[(-.13,.4),(.13,.4),(.13,.13),(.4,.13),(.4,-.13),(.13,-.13),(.13,-.4),(-.13,-.4),(-.13,-.13),(-.4,-.13),(-.4,.13),(-.13,.13)],'dot':ring(.27)}
+def lamp(col,hi,mark):
+    B=mat('#8a5a30',.3,metal=.5,coat=.8,col2='#e0a860',grad=(-1,1)); L=mat(col,.12,coat=1,emit=.35,col2=hi,grad=(-.8,.8))
+    ball((0,0,-.08),(.78,.6,.74),L); lathe([(0,-.7),(.5,-.72),(.58,-.82),(.58,-.96),(0,-.96)],B); lathe([(.44,.56),(.5,.62),(.34,.84),(0,.88)],B)
+    tube([(-.2,0,.84),(-.18,0,1.04),(0,0,1.12),(.18,0,1.04),(.2,0,.84)],.05,B)
+    extrude(MARK[mark],.1,mat('#fffaf0',.35,coat=.6,emit=.25),loc=(0,-.62,-.08),bev=.03)
+for n,(c,h,m) in enumerate([('#e02f38','#ff8a7a','star'),('#f08a1a','#ffd07a','fish'),('#e8c010','#fff08a','cross'),('#2a9d4e','#9be88a','drop'),('#1f86d8','#8fdcff','moon'),('#7a45e0','#cfa8ff','dot'),('#e85a9c','#ffc2dc','heart')],1):
+    new(f'sig-{n}',scale=2.25)(lambda c=c,h=h,m=m: lamp(c,h,m))
+@new('fun-oil',scale=2.2)
+def _():
+    M=mat('#1fa0b8',.2,coat=1,col2='#8fe8f4',grad=(-1,1)); G=GOLD(); lathe([(0,-.92),(.66,-.92),(.74,-.8),(.7,-.2),(.5,.12),(.2,.3),(.17,.46),(0,.46)],M); lathe([(.2,.42),(.25,.48),(.2,.56),(0,.58)],G)
+    tube([(.55,0,-.3),(.86,0,.12),(1.02,0,.66)],.07,G,rad=[1.3,1,.6]); tube([(-.6,0,-.1),(-.98,0,-.02),(-1.0,0,-.5),(-.68,0,-.62)],.07,G)
+    extrude([(0,.34),(.13,.08),(.2,-.1),(.13,-.27),(0,-.32),(-.13,-.27),(-.2,-.1),(-.13,.08)],.1,mat('#ffb21e',.2,coat=1,emit=.3,col2='#fff07a',grad=(1,-1)),loc=(0,-.68,-.45),bev=.03)
+@new('fun-signal',scale=2.75,look=(0,0,-.05))
+def _():
+    R=mat('#e8413c',.3,coat=.9); W=mat('#fff6e6',.35,coat=.8); N=mat('#1f5a78',.3,coat=.9)
+    blob([((0,0,-1.0),(.85,.6,.22)),((-.5,-.1,-.95),(.34,.3,.24)),((.5,-.05,-.96),(.36,.3,.22))],mat('#7f8fa8',.7,coat=.2,bump=.4,bscale=10))
+    for k in range(5): lathe([(.52-.045*k,-.9+.27*k),(.475-.045*k,-.63+.27*k)],[W,R][k%2],smooth=1)
+    lathe([(0,.44),(.42,.44),(.42,.52),(0,.52)],N); lathe([(0,.52),(.22,.52),(.22,.84),(0,.84)],mat('#ffe15a',.1,coat=1,emit=1.6)); lathe([(.36,.84),(.3,.92),(.06,1.12),(0,1.14)],N); ball((0,0,1.18),.07,GOLD())
+    for s in(1,-1): extrude([(s*.24,.72),(s*1.15,1.02),(s*1.15,.42),(s*.24,.62)][::s],.05,mat('#fff2a0',.4,emit=.9,alpha=.62),loc=(0,.1,0),bev=.01)
+# ---- the Dead Letter Room
+@new('fun-key',scale=2.2)
+def _():
+    G=mat('#f0a818',.18,metal=.55,coat=1,col2='#ffe48a',grad=(-1,1)); a=.62; q=lambda x,z:(x*math.cos(a)-z*math.sin(a),0,x*math.sin(a)+z*math.cos(a))
+    tube([q(0,.62+0)]+[q(0,-.95)],.11,G)
+    for x,z in((-.2,.72),(.2,.72),(0,1.02)): tube([tuple(Vector(q(x,z))+Vector((.21*math.cos(t*.5236),0,.21*math.sin(t*.5236)))) for t in range(12)],.085,G,cyc=True)
+    for z,l in((-.9,.36),(-.66,.26)): tube([q(0,z),q(l,z)],.095,G)
+    lathe([(.15,-.06),(.2,0),(.15,.06)],G,loc=q(0,.42),rot=(0,-math.degrees(a),0)); ball(q(0,.79),.11,mat('#e23b4a',.08,coat=1))
+@new('fun-parcel',scale=2.3)
+def _():
+    P=mat('#c98a4c',.7,coat=.2,col2='#e8b478',grad=(-1,1),bump=.25,bscale=14); S=mat('#fff3dc',.6,coat=.3); box((0,0,-.22),(1.5,1.1,1.3),P,.07,(0,0,16))
+    from mathutils import Euler
+    E=Euler([0,0,math.radians(16)]).to_matrix(); f=lambda *v:tuple(E@Vector(v)+Vector((0,0,-.22)))
+    for pts in([(-.0,-.57,-.65),(0,-.57,.67),(0,.57,.67)],[(-.77,-.57,.05),(.77,-.57,.05),(.77,.57,.05)],[(-.77,-.57,.05),(-.77,.57,.05)],[(-.77,0,.67),(.77,0,.67)],[(-.77,0,.67),(-.77,0,-.6)],[(.77,0,.67),(.77,0,-.6)]): tube([f(*v) for v in pts],.04,S,smooth=False)
+    for s in(1,-1): tube([f(0,0,.7),f(s*.3,-.04,.95),f(s*.42,-.02,.76),f(0,0,.7)],.045,S)
+    box(f(.38,-.57,-.33),(.46,.03,.32),mat('#fff8ea',.6),.02,(0,0,16)); box(f(-.45,-.57,.34),(.26,.03,.3),mat('#e8413c',.5),.02,(0,0,16))
+@new('fun-letter',scale=2.35)
+def _():
+    P=mat('#fff3dc',.6,coat=.35,col2='#ffffff',grad=(-1,1)); box((0,0,-.15),(1.9,.12,1.3),P,.06,(-14,0,-7))
+    from mathutils import Euler
+    E=Euler([math.radians(a) for a in(-14,0,-7)]).to_matrix(); f=lambda *v:tuple(E@Vector(v)+Vector((0,0,-.15))); L=mat('#dcb98a',.6)
+    tube([f(-.92,-.075,.6),f(0,-.1,-.08),f(.92,-.075,.6)],.028,L,smooth=False); tube([f(-.92,-.075,-.6),f(-.22,-.085,.02)],.02,L); tube([f(.92,-.075,-.6),f(.22,-.085,.02)],.02,L)
+    lathe([(0,.07),(.2,.08),(.3,.04),(.33,-.02),(0,-.02)],mat('#e02f38',.2,coat=1),loc=f(0,-.1,-.06),rot=(76,0,-7),wave=(9,.03),seg=90); extrude([(0,-.15),(.14,-.01),(.15,.08),(.08,.13),(0,.07),(-.08,.13),(-.15,.08),(-.14,-.01)],.05,mat('#ff9a8a',.25,coat=1),loc=f(0,-.2,-.06),bev=.015)
 if __name__=='__main__': items.run(sys.argv[1:] or list(N))

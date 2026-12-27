@@ -11,7 +11,7 @@ with sync_playwright() as p:
     # earning
     J("Game.CONFIG.bonusChance=0;Game.CONFIG.partDrop=0;for(let i=0;i<12;i++){const x=Game.fireRule(56);Game.state.board[x.to]={state:'empty',item:null}}"); R('energy fills the horn meter',J(M+'bingo.energy')==12); J("for(let i=0;i<8;i++){const x=Game.fireRule(57);Game.state.board[x.to]={state:'empty',item:null}}"); R('20 energy is one horn',J(M+'bingo.horns')==5 and J(M+'bingo.energy')==0)
     J("Game.state.board=Game.state.board.map(c=>c.item?.kind=='item'&&c.state=='occupied'?{state:'empty',item:null}:c);const o=Game.state.orders[0];o.items.forEach((w,k)=>Game.state.board[43+k]={state:'occupied',item:Game.mkItem(w.chain,w.tier)});Game.Orders.serve(o.id)"); R('an order earns dice',J(M+'stroll.dice')==5)
-    pg.click('#btnEvents'); W(400); R('menu lists four events',pg.locator('[data-ev]').count()==4); pg.screenshot(path='shots/m1.png')
+    pg.click('#btnEvents'); W(400); R('menu shows five on, one resting',pg.locator('[data-ev]').count()==5 and pg.locator('[data-act=evStart]').count()==1); pg.screenshot(path='shots/m1.png')
     # bingo
     pg.click('[data-ev=bingo]'); W(200); pg.click('[data-act=listen]'); W(200); hand=J(M+'bingo.hand'); R('three rumors to choose from',len(set(hand))==3 and J(M+'bingo.horns')==4 and pg.locator('.say').count()==3); pg.screenshot(path='shots/m2.png')
     J('Game.commit()'); keep=J('JSON.stringify(Game.state.mini)'); pg.reload(); W(300); R('reloading does not reroll',J('JSON.stringify(Game.state.mini)')==keep); pg.click('#btnEvents'); pg.click('[data-ev=bingo]'); W(100)
