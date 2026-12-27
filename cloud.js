@@ -29,7 +29,7 @@ async function start() {
       sent = now; fails = 0;
       SaveManager.note = "Your game saves on this device, with a private online backup. No name or email is stored.";
     } catch (e) {
-      wait = Date.now() + Math.min(10 * 60000, EVERY * 2 ** ++fails); SaveManager.note = "";
+      wait = Date.now() + Math.min(10 * 60000, EVERY * 2 ** ++fails); SaveManager.note = `Your game saves on this device. Online backup will try again later (${e.code || e.message}).`;
       console.warn("Online backup will try again later:", e.code || e.message);
     }
     busy = false;
