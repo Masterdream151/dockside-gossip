@@ -6,3 +6,4 @@ sim/page.html
 art/assets.json
 art/*.ttf
 .DS_Store
+tests/*.png
