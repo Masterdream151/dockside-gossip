@@ -33,19 +33,29 @@ python3 sim/run.py index.html 28 6 0.5
 
 The arguments are the file, days, number of runs, and how careless the player is (0 to 1).
 
-## Online backup
+## Online saves and login
 
-On the website, players are signed in to Firebase anonymously after their first merge, and their save is backed up online. There is no login screen, and no name or email is stored. The save in the browser always comes first.
+This works on the website version only.
+
+- **Guests:** after the first merge, a player is signed in to Firebase anonymously and backed up. There is no login screen. A guest belongs to one browser.
+- **Email login:** optional, under Settings. Signing up keeps the same player and save. Logging in on another phone brings the game over.
+- **Two phones:** the newer game wins by itself. If both have moved on since they last matched, the player picks which to keep.
+
+The save in the browser always comes first, so the game works offline or if Firebase is down.
 
 | File | What it holds |
 |---|---|
-| `firebase-config.js` | The project's public web config. Blank means backup is off |
-| `firebase/firebase.js` | Sign-in, `saveGame` and `loadGame` |
+| `firebase-config.js` | The project's public web config. Blank turns all of this off |
+| `firebase/firebase.js` | Sign-in, login and the online save |
 | `firebase/firestore.rules` | Security rules. Publish changes in the Firebase console |
-| `firebase.bundle.js` | Generated from the file above plus the Firebase SDK, with `npm run build:firebase` |
-| `cloud.js` | When to back up and when to restore |
+| `firebase.bundle.js` | Generated from `firebase/firebase.js` plus the Firebase SDK, with `npm run build:firebase` |
+| `cloud.js` | When to save, when to bring a game over, and the login screens |
 
-An anonymous player belongs to one browser. Clearing site data, or moving to a new phone, starts a new player. Never commit a service account key.
+In the Firebase console, Authentication needs **Anonymous** and **Email/Password** turned on, and Firestore needs a database with the rules above. Never commit a service account key.
+
+After changing `cloud.js` or the bundle, raise the `?v=` number where each is loaded, so phones don't mix old and new files.
+
+`tests/cloud` checks all of this without touching the real project, using Firebase's login emulator and a stand-in database that applies the same rules. See the top of `check.py`.
 
 ## Tests
 

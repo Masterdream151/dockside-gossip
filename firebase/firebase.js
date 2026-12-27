@@ -1,8 +1,11 @@
-// Firebase layer: anonymous sign-in and the online copy of a save. No game code in here.
+// Firebase layer: anonymous sign-in, email login, and the online copy of a save. No game code in here.
 // `npm run build:firebase` bundles this with the SDK into firebase.bundle.js.
 import { initializeApp } from "firebase/app";
-import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, signInAnonymously, connectAuthEmulator } from "firebase/auth";
-import { getFirestore, doc, getDoc, setDoc, serverTimestamp, connectFirestoreEmulator } from "firebase/firestore/lite";
+import {
+  initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, connectAuthEmulator, EmailAuthProvider, signInAnonymously, signInWithEmailAndPassword,
+  createUserWithEmailAndPassword, linkWithCredential, reauthenticateWithCredential, sendPasswordResetEmail, signOut, deleteUser
+} from "firebase/auth";
+import { getFirestore, doc, getDoc, setDoc, deleteDoc, serverTimestamp, connectFirestoreEmulator } from "firebase/firestore/lite";
 import config from "./firebase-config.js";
 
 const app = initializeApp(config), db = getFirestore(app);
@@ -11,13 +14,26 @@ if (config.emulators) {                                // local testing only
   connectAuthEmulator(auth, config.emulators.auth, { disableWarnings: true });
   connectFirestoreEmulator(db, ...config.emulators.firestore);
 }
-const save = uid => doc(db, "saves", uid);
+const save = uid => doc(db, "saves", uid), as = u => u && { uid: u.uid, email: u.email || "" };
 
-/* the player this browser already has, or null */
-export const currentPlayer = async () => { await auth.authStateReady(); return auth.currentUser?.uid || null; };
-/* signs in without asking for anything; gives back the same player if there already is one */
-export const signIn = async () => (await signInAnonymously(auth)).user.uid;
+/* ---- players: {uid, email}, where email is empty for someone who hasn't made a login ---- */
+export const player = () => as(auth.currentUser);
+export const ready = async () => { await auth.authStateReady(); return player(); };
+export const guest = async () => as((await signInAnonymously(auth)).user);      // the same guest if there already is one
+/* turns the guest into a full account with the same uid, so their online save carries straight over */
+export const signUp = async (email, password) => as((auth.currentUser?.isAnonymous
+  ? await linkWithCredential(auth.currentUser, EmailAuthProvider.credential(email, password))
+  : await createUserWithEmailAndPassword(auth, email, password)).user);
+export const logIn = async (email, password) => as((await signInWithEmailAndPassword(auth, email, password)).user);
+export const resetPassword = email => sendPasswordResetEmail(auth, email);
+export const logOut = () => signOut(auth);
+/* checks the password first: nothing is erased unless that works */
+export async function deleteAccount(password) {
+  const u = auth.currentUser;
+  await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, password));
+  await deleteDoc(save(u.uid)); await deleteUser(u);
+}
 
-/* one document per player at /saves/{uid} */
+/* ---- saves: one document per player at /saves/{uid} ---- */
 export const saveGame = (uid, data) => setDoc(save(uid), { data, updatedAt: serverTimestamp() });
 export async function loadGame(uid) { const d = await getDoc(save(uid)); return d.exists() ? d.data().data : null; }

@@ -2261,7 +2261,7 @@ if (back > 0) toast(`Welcome back! +${back} energy while you were away.`, 2600);
 setInterval(tick, 250);
 document.addEventListener('visibilitychange', () => document.hidden ? SaveManager.save() : tick());
 /* online backup exists only on the website, never in the Claude version or a downloaded copy */
-if (/\.github\.io$|^localhost$/.test(location.hostname)) import('./cloud.js').catch(() => {});
+if (/\.github\.io$|^localhost$/.test(location.hostname)) import('./cloud.js?v=2').catch(() => {});
 }
 </script>
 </body>
