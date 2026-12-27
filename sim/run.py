@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 def sim(path,days=14,seeds=6,per=6,tweak='',sloppy=0):
     s=open(path).read()
     if 'dropRule, refused' not in s: s=s.replace("canMerge, nearestEmpty, addXP, setTab,","canMerge, nearestEmpty, addXP, setTab, dropRule, refused, syncEnergy, coolLeft,",1)
-    open(HERE+'page.html','w').write(s); out=[]
+    s=s.replace('src="pics.js','src="../pics.js'); open(HERE+'page.html','w').write(s); out=[]
     with sync_playwright() as p:
         b=p.chromium.launch(executable_path=EXE); 
         for k in range(1,seeds+1):

@@ -1,6 +1,6 @@
 # Dockside Gossip
 
-A merge-2 puzzle game for phones, in a single HTML file. Drag two matching items together, fill orders for the locals, and fix up a floating teahouse.
+A merge-2 puzzle game for phones, that runs in the browser. Drag two matching items together, fill orders for the locals, and fix up a floating teahouse.
 
 The name, cast, story, item chains, board layout and artwork were made for this game.
 
@@ -93,7 +93,7 @@ npm test
 
 ## Art
 
-Sprites are modelled and rendered in Blender from the scripts in `art/`, then finished in `finish.py` and embedded in `index.html`. The renders are in `art/renders`. To render again you need `pip install bpy opencv-python pillow numpy` and `gs.ttf`, a copy of Grandstander from Google Fonts, in `art/`.
+Sprites are modelled and rendered in Blender from the scripts in `art/`, then finished in `finish.py` and packed into `pics.js`. That file is separate because phones skip the link preview for pages over 1 MB. Run `python3 tools/pack.py` after changing a picture, or `python3 tools/pack.py out.html` for the whole game in one file. The renders are in `art/renders`. To render again you need `pip install bpy opencv-python pillow numpy` and `gs.ttf`, a copy of Grandstander from Google Fonts, in `art/`.
 
 The link preview and icons come from `python3 art/share.py`.
 

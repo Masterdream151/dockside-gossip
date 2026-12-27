@@ -21,4 +21,5 @@ with sync_playwright() as p:
     J("Game.SaveManager.save=()=>{};localStorage.clear()"); pg.reload(); W(300); pg.click('[data-act=settings]'); W(200)
     for w,h in((360,620),(430,900)):
         cc=b.new_context(viewport={'width':w,'height':h},device_scale_factor=2); route(cc); q=cc.new_page(); q.goto(U); q.wait_for_timeout(600); q.screenshot(path=f'shots/f-{w}.png'); R(f'no overflow {w}',q.evaluate('document.documentElement.scrollWidth')<=w)
+    import os; R('page is light enough for link previews',os.path.getsize(HERE+'../index.html')<900_000)
     print('errors',errs)
