@@ -8,7 +8,7 @@ with sync_playwright() as p:
     pg=c.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); J=pg.evaluate; W=pg.wait_for_timeout
     raw=open(HERE+'saves/part2.json').read()
     pg.goto(U); W(200); J("r=>{localStorage.setItem('tattletide_save_v1',r);Game.SaveManager.save=()=>{}}",raw); pg.reload(); W(400)
-    R('part2 save loads',J("Game.state.coins==20&&Game.state.version==6&&Game.state.storage.slots[0].tier==5&&Game.state.story.queue.length==1"))
+    R('part2 save loads',J("Game.state.coins==20&&Game.state.version==7&&Game.state.storage.slots[0].tier==5&&Game.state.story.queue.length==1"))
     R('dot shows for new story',pg.locator('#dot').is_visible())
     pg.click('[data-tab=story]'); W(400); pg.screenshot(path='shots/c1.png'); pg.click('#card .btn'); W(300)
     a=pg.inner_text('#line'); pg.click('#say'); full=pg.inner_text('#line'); R('typewriter + tap completes',len(a)<len(full) and full.endswith('only water.'))

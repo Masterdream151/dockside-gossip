@@ -11,7 +11,7 @@ with sync_playwright() as p:
     # genuine Part 1 save carried over
     raw=open(HERE+'saves/part1.json').read()
     pg.goto(U); W(400); J("(r)=>{localStorage.setItem('tattletide_save_v1',r);Game.SaveManager.save=()=>{}}",raw); pg.reload(); W(500)
-    R('part1 save loads',J("Game.state.coins==777&&Game.state.version==6&&Game.state.storage.unlocked==4&&Game.state.orders.length>=3"))
+    R('part1 save loads',J("Game.state.coins==777&&Game.state.version==7&&Game.state.storage.unlocked==4&&Game.state.orders.length>=3"))
     J("localStorage.clear();Game.SaveManager.save=()=>{}"); pg.reload(); W(700); pg.screenshot(path='shots/b1.png')
     def xy(i):
         r=pg.locator('.tile').nth(i).bounding_box(); return r['x']+r['width']/2,r['y']+r['height']/2

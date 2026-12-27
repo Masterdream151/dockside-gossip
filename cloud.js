@@ -7,7 +7,7 @@ const EVERY = config.emulators?.every || 30000;                  // look for new
 const { Game } = window, { SaveManager } = Game, KEY = Game.CONFIG.saveKey, SYNC = "dockside_sync_v1", SAID = "dockside_said";
 const $ = id => document.getElementById(id);
 /* what counts as progress. Energy, orders and daily tasks change on their own, so they don't */
-const mark = s => JSON.stringify([s.stats, s.player, s.coins, s.gems, s.story.done, s.daily.claimed, s.storage.unlocked]);
+const mark = s => JSON.stringify([s.stats, s.player, s.coins, s.gems, s.story.done, s.daily.claimed, s.storage.unlocked, s.mini]);
 const about = s => `Level ${s.player.level}, ${s.coins.toLocaleString()} coins, ${s.stats.served} orders served`;
 const WHY = {
   "auth/email-already-in-use": "That email already has a login. Tap Log in instead.",
@@ -135,7 +135,7 @@ $("acForgot").onclick = () => run("Sending…", async () => { const [email] = ty
 
 let sure = "";
 const confirmThis = (kind, text, yes) => () => { sure = kind; say(""); $("acSureText").textContent = text; $("acSureL").hidden = kind !== "del"; $("acYes").textContent = yes; $("acSure").hidden = false; };
-$("acOut").onclick = confirmThis("out", "Your game stays safe online. This device will start a new game until you log in again.", "Log out");
+$("acOut").onclick = confirmThis("out", "Your game gets saved online first. Then this device starts a new game until you log in again.", "Log out");
 $("acDel").onclick = confirmThis("del", "This erases your login and online save for good. The game on this device stays.", "Delete");
 $("acNo").onclick = closeSure;
 $("acSure").onsubmit = e => {

@@ -14,7 +14,8 @@ Open `index.html` in a browser. There is nothing to build or install. The fonts 
 - Six generators, with upgrades from spare parts
 - Customer orders that grow with your level
 - Teahouse story: eight chores over three days, in three styles
-- 30-day login calendar, store, two events, daily tasks and a card album
+- 30-day login calendar, store, daily tasks and a card album
+- Four events: Rumor Bingo, Pudge's Stroll, Lantern Night and Old Tam's Big One
 
 ## How the locked board works
 
@@ -22,6 +23,25 @@ Open `index.html` in a browser. There is nothing to build or install. The fonts 
 - **Canvas cover:** merge on a tile right beside it. That shows the netted item underneath.
 
 The starting board is the `LAYOUT` table in `index.html`, one string per row.
+
+## Mini-games
+
+Each one is a line in `Events.list`, with its own object for the rules and its save under `state.mini`.
+
+- [x] **Rumor Bingo:** energy earns horns. Overhear three rumors, stamp one.
+- [x] **Pudge's Stroll:** orders earn dice. Roll two, walk one.
+- [x] **Lantern Night:** orders light the way to three chests.
+- [x] **Old Tam's Big One:** high merges reel in a catch.
+- [ ] Color-order guessing puzzle
+- [ ] Keys, doors and boxes to search
+- [ ] Matching battle
+- [ ] Digging board that scrolls down
+- [ ] Map to explore and clear
+- [ ] Breaking stones to find hidden things
+- [ ] Race against the locals
+- [ ] Knockout run with timed rounds
+- [ ] Prize wheel
+- [ ] Surprise delivery that drops items you need
 
 ## Balance
 

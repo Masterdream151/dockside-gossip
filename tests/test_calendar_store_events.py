@@ -7,8 +7,8 @@ with sync_playwright() as p:
     pg=c.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:m.type=='error' and errs.append(m.text)); J=pg.evaluate; W=pg.wait_for_timeout
     raw=open(HERE+'saves/part3.json').read()
     pg.goto(U); W(200); J("r=>{localStorage.setItem('tattletide_save_v1',r);Game.SaveManager.save=()=>{}}",raw); pg.reload(); W(400)
-    R('part3 save loads',J("Game.state.coins==432&&Game.state.version==6&&Game.state.story.zones.sign=='tile'&&Game.state.daily.claimed==0&&Game.state.events.lantern.end>Date.now()"))
-    R('badges show',pg.locator('#btnDaily.hot').count()==1 and pg.locator('#btnStore.hot').count()==1 and pg.locator('#btnEvents.hot').count()==0)
+    R('part3 save loads',J("Game.state.coins==432&&Game.state.version==7&&Game.state.story.zones.sign=='tile'&&Game.state.daily.claimed==0&&Game.state.events.lantern.end>Date.now()"))
+    R('badges show',pg.locator('#btnDaily.hot').count()==1 and pg.locator('#btnStore.hot').count()==1 and pg.locator('#btnEvents.hot').count()==1)
     close=lambda:(pg.click('#dlgLoot .btn'),W(150))
     pg.click('#btnDaily'); W(300); pg.screenshot(path='shots/d1.png'); R('30 tiles',pg.locator('.dayt').count()==30 and pg.locator('.dayt.now').count()==1)
     co=J('Game.state.coins'); pg.click('.dayt.now'); W(300); pg.screenshot(path='shots/d2.png'); R('claim day 1',J('Game.state.coins')==co+50); close(); R('one claim a day',pg.locator('#btnClaim').is_disabled() and pg.locator('.dayt.got').count()==1)
@@ -26,10 +26,10 @@ with sync_playwright() as p:
     def xy(i): r=pg.locator('.tile').nth(i).bounding_box(); return r['x']+r['width']/2,r['y']+r['height']/2
     pg.mouse.move(*xy(30)); pg.mouse.down(); pg.mouse.move(*xy(31),steps=6); pg.mouse.up(); W(300); R('T4 merge turns reel',J('Game.state.events.catch.points')==1)
     J("(()=>{const o=Game.state.orders[0];o.items.forEach((w,k)=>Game.state.board[43+k]={state:'occupied',item:Game.mkItem(w.chain,w.tier)});Game.Render.all()})()"); pg.locator('.card.ready').first.click(); W(900); R('order lights lantern',J('Game.state.events.lantern.count')>=1)
-    J("Game.state.events.lantern.count=16;Game.state.events.catch.points=5"); pg.click('#btnEvents'); W(300); pg.screenshot(path='shots/d7.png'); g=J('Game.state.gems'); pg.locator('[data-act=chest]:not(:disabled)').nth(1).click(); W(150); close(); R('chest 15',J('Game.state.gems')==g+3 and J('Game.state.events.lantern.opened.length')==1)
-    pg.click('#tabCatch'); W(300); pg.screenshot(path='shots/d8.png'); pg.click('#dlgEvents [data-close]')
+    J("Game.state.events.lantern.count=16;Game.state.events.catch.points=5"); pg.click('#btnEvents'); pg.click('[data-ev=lantern]'); W(300); pg.screenshot(path='shots/d7.png'); g=J('Game.state.gems'); pg.locator('[data-act=chest]:not(:disabled)').nth(1).click(); W(150); close(); R('chest 15',J('Game.state.gems')==g+3 and J('Game.state.events.lantern.opened.length')==1)
+    pg.click('#evBack'); pg.click('[data-ev=catch]'); W(300); pg.screenshot(path='shots/d8.png'); pg.click('#dlgEvents [data-close]')
     J("Game.state.events.catch.points=7;Game.state.board[50]={state:'occupied',item:Game.mkItem('tea',4)};Game.state.board[51]={state:'occupied',item:Game.mkItem('tea',4)};Game.Render.all()"); g=J('Game.state.gems'); pg.mouse.move(*xy(50)); pg.mouse.down(); pg.mouse.move(*xy(51),steps=6); pg.mouse.up(); W(1200); R('catch pays',J('Game.state.gems')==g+5 and J('Game.state.events.catch.round')==1 and J('Game.state.events.catch.points')==1); pg.screenshot(path='shots/d9.png')
-    J("Game.state.daily.offset++"); W(600); pg.click('#btnEvents'); pg.click('#tabLantern'); W(100); R('timer ends','up' in pg.inner_text('#evClock')); pg.click('[data-act=chest]:not(:disabled)'); W(100); close(); pg.click('[data-act=newNight]'); W(100); R('restart event',J('Game.state.events.lantern.count')==0 and pg.inner_text('#evClock').startswith(('23:59','24:00')) or pg.inner_text('#evClock')=='24:00:00'); pg.click('#dlgEvents [data-close]')
+    J("Game.state.daily.offset++"); W(600); pg.click('#btnEvents'); pg.click('[data-ev=lantern]'); W(100); R('timer ends','up' in pg.inner_text('#evClock')); pg.click('[data-act=chest]:not(:disabled)'); W(100); close(); pg.click('[data-act=newNight]'); W(100); R('restart event',J('Game.state.events.lantern.count')==0 and pg.inner_text('#evClock').startswith(('23:59','24:00')) or pg.inner_text('#evClock')=='24:00:00'); pg.click('#dlgEvents [data-close]')
     s0=J('JSON.stringify([Game.state.daily,Game.state.shop,Game.state.events])'); J('Game.commit()'); pg.reload(); W(400); R('all persists',s0==J('JSON.stringify([Game.state.daily,Game.state.shop,Game.state.events])'))
     pg.click('[data-act=settings]'); W(200); 
     if pg.locator('#debug').is_hidden(): pg.click('#swDebug')

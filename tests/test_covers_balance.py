@@ -7,7 +7,7 @@ with sync_playwright() as p:
     pg=c.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); J=pg.evaluate; W=pg.wait_for_timeout
     raw=open(HERE+'saves/part5.json').read()
     pg.goto(U); W(200); J("r=>{localStorage.setItem('tattletide_save_v1',r);Game.SaveManager.save=()=>{}}",raw); pg.reload(); W(400)
-    R('part5 save keeps its board',J("Game.state.coins==4321&&Game.state.version==6&&Game.state.board[4].state=='locked_dusty'&&!Game.state.board.some(c=>c.state=='sealed')&&Game.state.story.done.length==2"))
+    R('part5 save keeps its board',J("Game.state.coins==4321&&Game.state.version==7&&Game.state.board[4].state=='locked_dusty'&&!Game.state.board.some(c=>c.state=='sealed')&&Game.state.story.done.length==2"))
     J("localStorage.clear();Game.SaveManager.save=()=>{}"); pg.reload(); W(700); pg.screenshot(path='shots/f1.png')
     R('63 tiles, covers + nets',J("Game.state.board.length==63&&Game.state.board.filter(c=>c.state=='sealed').length>20&&Game.state.board.filter(c=>c.state=='locked_dusty').length==9"))
     xy=lambda i:(lambda r:(r['x']+r['width']/2,r['y']+r['height']/2))(pg.locator('.tile').nth(i).bounding_box())
