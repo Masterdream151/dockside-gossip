@@ -33,6 +33,20 @@ python3 sim/run.py index.html 28 6 0.5
 
 The arguments are the file, days, number of runs, and how careless the player is (0 to 1).
 
+## Online backup
+
+On the website, players are signed in to Firebase anonymously after their first merge, and their save is backed up online. There is no login screen, and no name or email is stored. The save in the browser always comes first.
+
+| File | What it holds |
+|---|---|
+| `firebase-config.js` | The project's public web config. Blank means backup is off |
+| `firebase/firebase.js` | Sign-in, `saveGame` and `loadGame` |
+| `firebase/firestore.rules` | Security rules. Publish changes in the Firebase console |
+| `firebase.bundle.js` | Generated from the file above plus the Firebase SDK, with `npm run build:firebase` |
+| `cloud.js` | When to back up and when to restore |
+
+An anonymous player belongs to one browser. Clearing site data, or moving to a new phone, starts a new player. Never commit a service account key.
+
 ## Tests
 
 Needs Python 3 and Chrome or Chromium.
@@ -43,11 +57,13 @@ npm install
 npm test
 ```
 
-`npm install` only fetches the two fonts, so tests run offline. Set `CHROME=/path/to/chrome` if yours is somewhere unusual.
+`npm install` fetches the fonts and Firebase tools, and then the tests run offline. Set `CHROME=/path/to/chrome` if yours is somewhere unusual.
 
 ## Art
 
 Sprites are modelled and rendered in Blender from the scripts in `art/`, then finished in `finish.py` and embedded in `index.html`. The renders are in `art/renders`. To render again you need `pip install bpy opencv-python pillow numpy` and `gs.ttf`, a copy of Grandstander from Google Fonts, in `art/`.
+
+The link preview and icons come from `python3 art/share.py`.
 
 ## Saves
 

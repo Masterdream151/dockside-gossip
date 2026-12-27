@@ -4,6 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Dockside Gossip</title>
+<meta name="description" content="A cozy merge game on a floating lagoon market. Match items, serve the locals and spill the tea.">
+<meta name="theme-color" content="#1c86c9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dockside Gossip">
+<meta property="og:title" content="Dockside Gossip">
+<meta property="og:description" content="A cozy merge game on a floating lagoon market. Match items, serve the locals and spill the tea.">
+<meta property="og:url" content="https://masterdream151.github.io/dockside-gossip/">
+<meta property="og:image" content="https://masterdream151.github.io/dockside-gossip/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dockside Gossip, with Pilar, Pudge, Yuki and Zadie behind a counter of merge items">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Dockside Gossip">
 <meta name="claude:search" content="Dockside Gossip is a cozy merge puzzle game set on a floating lagoon market. Tap a kettle, clay oven, tide pot and beehive to produce items, drag matching pairs together on a 7 by 9 raft board, free netted items, serve customer orders, and spend the coins repairing a mysterious teahouse with story scenes. Has upgradeable generators, tools, daily tasks, a card album, a store and events. Glossy rendered 3D art in turquoise, sand and coral. A mobile merge-2 game that saves in the browser.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Nunito:wght@600;800&display=swap">
 <style>
@@ -1081,7 +1097,8 @@ const SaveManager = {
   },
 };
 const hot = window.claude?.hot;                                    // keeps play going when the page is updated while open
-let state = SaveManager.load() || (hot?.data?.board && SaveManager.repair(hot.data)) || newState();
+const loaded = SaveManager.load();
+let state = loaded || (hot?.data?.board && SaveManager.repair(hot.data)) || newState();
 hot?.snapshot?.(() => state);
 const ui = { tab: 'board', selected: -1, drag: null, incoming: new Set(), sold: null, slot: -1, drawer: false, hold: 0, busy: false, chores: innerHeight >= 700, lastTap: { i: -1, t: 0 }, focus: at(8, 0), idleSince: Date.now() };
 const commit = () => { ui.idleSince = Date.now(); SaveManager.save(); };
@@ -1939,7 +1956,7 @@ function syncSettings() {
   syncMute();
   $('debug').hidden = !state.settings.debug; $('resetSure').hidden = true; $('resetAsk').hidden = false;
   SaveManager.save();
-  $('saveNote').textContent = SaveManager.ok ? 'Your game saves on this device.' : 'This browser is blocking saves, so progress won’t be kept.';
+  $('saveNote').textContent = SaveManager.ok ? SaveManager.note || 'Your game saves on this device.' : 'This browser is blocking saves, so progress won’t be kept.';
 }
 $('swSound').onclick = () => { state.settings.sound = !state.settings.sound; syncSettings(); sfx.coin(); };
 $('swDebug').onclick = () => { state.settings.debug = !state.settings.debug; syncSettings(); };
@@ -2230,6 +2247,7 @@ function tick() {
 }
 const Game = {
   CONFIG, ITEMS, GENERATORS, CAST, STYLES, ZONES, CHORES, SCENES, LOGIN, SHOP, LANTERN, CATCH, TASKS, ALBUM, Board, Tasks, Album, genStats, canUse, owned, sandLeft, Calendar, Shop, Events, clock, grant, ART, Orders, Storage, Story, sfx, giveItem, serve, fireRule, Render, FX, SaveManager, ACTIONS, ui, on, emit, toast, commit, mkItem, icon, canMerge, nearestEmpty, addXP, setTab, dropRule, refused, syncEnergy, coolLeft,
+  fresh: !loaded,                                                         // no usable save was found at startup
   get state() { return state; },
   use(sys) { systems.push(sys); sys.init?.(Game); return Game; },
 };
@@ -2242,6 +2260,8 @@ Render.all(); SaveManager.save(); tick();
 if (back > 0) toast(`Welcome back! +${back} energy while you were away.`, 2600);
 setInterval(tick, 250);
 document.addEventListener('visibilitychange', () => document.hidden ? SaveManager.save() : tick());
+/* online backup exists only on the website, never in the Claude version or a downloaded copy */
+if (/\.github\.io$|^localhost$/.test(location.hostname)) import('./cloud.js').catch(() => {});
 }
 </script>
 </body>
