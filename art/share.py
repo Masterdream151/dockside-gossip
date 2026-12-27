@@ -17,7 +17,7 @@ with sync_playwright() as p:
         g.evaluate("window.I=(id,x,y,w,r)=>Game.icon(id).replace('<svg',`<svg style=\"left:${x};top:${y};width:${w};height:${w};transform:rotate(${r}deg)\"`)")
         g.evaluate("document.body.insertAdjacentHTML('beforeend',`"+html+"`)"); g.wait_for_timeout(500); g.screenshot(path=out); c.close()
     back=pic('bust-pilar',-30,150,430)+pic('bust-zadie',884,150,430)+pic('bust-pudge',150,300,330)+pic('bust-yuki',760,300,330)
-    front='<img src="art/renders/logo.png" style="position:absolute;left:310px;top:22px;width:580px;filter:drop-shadow(0 10px 10px #0a335077)">'+''.join(pic(i,x,y,w,r) for i,x,y,w,r in [('kettle',45,455,165,-6),('tea-3',235,490,125,8),('bake-4',385,480,135,-6),('tide-4',540,485,130,5),('honey-4',690,480,130,-4),('storm-3',835,480,130,6),('oven',985,450,170,3)])
+    front='<img src="art/renders/logo.png" style="position:absolute;left:310px;top:22px;width:580px;filter:drop-shadow(0 10px 10px #0a335077)">'+''.join(pic(i,x,y,w,r) for i,x,y,w,r in [('kettle',45,455,165,-6),('tea-3',235,490,125,8),('bake-4',385,480,135,-6),('fun-bottle',540,485,130,5),('honey-4',690,480,130,-4),('storm-3',835,480,130,6),('oven',985,450,170,3)])
     shot(1200,630,CARD.replace('@back',back).replace('@front',front),T+'card.png')
     ICON='<div style="position:fixed;inset:0;z-index:999;overflow:hidden;background:radial-gradient(circle at 50% 38%,#b9ecfb,#36a6dc 62%,#1670ad)"><style>.k svg{position:absolute;overflow:visible;filter:drop-shadow(0 14px 12px #0a335077)}</style><div class=k>'+pic('kettle',30,46,452)+'</div></div>'
     shot(512,512,ICON,T+'icon.png'); b.close()

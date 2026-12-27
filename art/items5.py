@@ -83,21 +83,21 @@ def _():
 def _():
     P=mat('#f0701a',.3,coat=.8,col2='#ffa83e',grad=(-.9,.5)); blob([((.46*math.cos(k*math.pi/5),.42*math.sin(k*math.pi/5),-.3),(.44,.42,.58)) for k in range(10)],P,vox=.035,smooth=3)
     tube([(0,0,.18),(.02,0,.45),(.18,-.04,.66)],.11,mat('#6f8f3a',.5,col2='#a5c25a',grad=(.1,.7)),rad=[1.5,1,.9]); leaf((.05,.35),(.85,.62),.26,G1(),-.12,-.1); tube([(.0,-.1,.38),(-.3,-.35,.5),(-.5,-.4,.3),(-.62,-.42,.46),(-.74,-.4,.36)],.025,G1())
-@new('farm-5',elev=30)
+@new('farm-6',elev=30)
 def _():
     lathe([(0,-.92),(.45,-.92),(.5,-.84),(.9,-.4),(1.05,-.02),(1.0,.0),(.85,-.3),(0,-.6)],mat('#2f6fb5',.18,coat=1,col2='#6fa8e8',grad=(-1,0))); random.seed(6); L=[mat(c,.45,coat=.4) for c in('#3fae4a','#7acb4a','#a5dc5a')]
     for k in range(38): a=random.random()*6.28; r=random.random()**.5*.82; ball((r*math.cos(a),r*math.sin(a),.02+.28*(1-r)+random.uniform(-.05,.1)),(.24,.17,.07),random.choice(L),(random.uniform(-40,40),random.uniform(-40,40),random.random()*180))
     for x,y in((-.4,-.45),(.35,-.5),(.0,-.15),(.55,.05),(-.55,.1)): ball((x,y,.3),.17,mat('#f0323c',.12,coat=1))
     for x,y in((.02,-.62),(-.2,.2),(.62,-.25)): lathe([(0,.03),(.17,.03),(.18,0),(.17,-.03),(0,-.03)],mat('#ff9a3a',.4),loc=(x,y,.3),rot=(28,14,0))
     for x,y in((-.62,-.2),(.2,.12),(.15,-.42)): lathe([(0,.03),(.15,.03),(.18,0),(.17,-.03),(0,-.03)],mat('#d9f5c0',.3),loc=(x,y,.33),rot=(20,-18,0))
-@new('farm-6')
+@new('farm-7')
 def _():
     lathe([(0,-.92),(.75,-.92),(.95,-.72),(1.0,-.2),(.98,.05),(.9,.08),(0,.0)],mat('#d9522c',.25,coat=.9,col2='#f5895a',grad=(-.9,.1))); lathe([(0,.02),(.88,.04)],mat('#ffab3a',.15,coat=1),smooth=0); 
     for x in(-1,1): tube([(x*.92,0,-.15),(x*1.22,0,-.12),(x*1.2,0,-.42),(x*.95,0,-.45)],.08,mat('#d9522c',.25,coat=.9))
     tube([(.45*math.cos(k*.5)*(1-.018*k),.42*math.sin(k*.5)*(1-.018*k),.07) for k in range(18)],.045,mat('#fff6e2',.3)); random.seed(4)
     for k in range(9): a=random.random()*6.28; r=random.uniform(.2,.72); ball((r*math.cos(a),r*math.sin(a),.1),(.07,.05,.04),mat('#3f8f3a',.4),(0,0,random.random()*180))
     steam(-.28,.3); steam(.2,.36)
-@new('farm-7')
+@new('farm-5')
 def _():
     W=mat('#c98544',.5,coat=.3,col2='#eebb74',grad=(-.95,-.1)); D=mat('#9a5c28',.5)
     for k in range(5): z=-.88+k*.15; r=.72+.05*k; tube([(r*1.15*math.cos(q*.2618),r*.85*math.sin(q*.2618),z+(.02 if (q+k)%2 else -.02)) for q in range(24)],.085,[W,D][k%2],cyc=True)

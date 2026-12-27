@@ -62,4 +62,25 @@ def _():
 def _():
     lathe([(0,.78),(.42,.76),(.5,.68),(.52,.6),(.74,-.62),(.8,-.66),(.8,-.8),(.72,-.82)],mat('#7a4ff0',.22,coat=1,col2='#b79bff',grad=(-1,1)))
     for z,r in((.42,.555),(-.4,.7)): lathe([(r-.01,z-.05),(r+.035,z),(r-.02,z+.05)],GOLD())
+@new('craft-1',scale=2.35,look=(0,0,-.12))
+def _():
+    # raw wool: even little puffs like a fleece, curls on the front, a ribbon round the middle
+    random.seed(4); W=mat('#fff0d6',.9,coat=0,col2='#fffdf6',grad=(-.9,.7),bump=.25,bscale=30); n=74
+    for k in range(n):
+        z=1-2*(k+.5)/n; a=k*2.39996; q=math.sqrt(1-z*z); ball((.72*q*math.cos(a),.5*q*math.sin(a),-.2+.6*z),random.uniform(.2,.25),W)
+    C=mat('#e9c99a',.8,coat=0)
+    for x,z,s,f in((-.42,.2,.17,1),(.4,.24,.17,-1),(0,.42,.15,1),(-.5,-.42,.14,-1),(.5,-.44,.15,1)):
+        y=-.74+.55*(x*x+(z+.2)**2)*.75; tube([(x+f*s*(1-t/15)*math.cos(t*.75),y-.02,z+s*(1-t/15)*math.sin(t*.75)) for t in range(14)],.03,C)
+    R=mat('#19a9bd',.35,coat=.6,col2='#5fdcea',grad=(-.4,.1)); tube([(.97*math.cos(t*.2618),.74*math.sin(t*.2618),-.14+.015*math.sin(t)) for t in range(24)],.075,R,cyc=True)
+    for s in(1,-1): blob([((s*.2,-.84,-.06),(.17,.07,.12),(0,s*-25,0)),((s*.14,-.84,-.34),(.07,.05,.17),(0,s*-25,0))],R)
+    ball((0,-.88,-.12),(.1,.08,.1),R)
+@new('tide-6',elev=14,scale=2.45)
+def _():
+    V=mat('#7a4ff0',.6,coat=.25,col2='#b39bff',grad=(-1,.9)); W=mat('#fff4ee',.1,coat=1,sss=.25); G=GOLD()
+    blob([((0,.1,.72),(.23,.22,.4)),((0,.08,.2),(.72,.34,.24)),((0,.06,-.12),(.66,.36,.4)),((0,.06,-.5),(.5,.34,.34))],V,vox=.03,smooth=10)
+    lathe([(0,-.74),(.4,-.76),(.5,-.84),(.52,-.96),(0,-.96)],G,loc=(0,.06,0)); ball((0,.1,1.12),(.2,.19,.07),G)
+    n=13
+    for k in range(n):
+        u=(k-(n-1)/2)/((n-1)/2); x=.5*u; z=.36-.62*(1-u*u); y=-.36-.02*(1-u*u)+.2*u**4+(.05 if z>.1 else 0); ball((x,y,z),.125-.03*abs(u),W)
+    ball((0,-.4,-.5),(.15,.09,.17),mat('#1fb3c6',.06,coat=1,col2='#8ff0ff',grad=(-1,1))); lathe([(.15,-.03),(.19,0),(.15,.03)],G,loc=(0,-.4,-.5),rot=(90,0,0),sc=(1,1.12,1)); ball((0,-.42,-.36),.05,G)
 if __name__=='__main__': items.run(sys.argv[1:] or list(N))
